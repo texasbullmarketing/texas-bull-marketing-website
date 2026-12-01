@@ -40,4 +40,21 @@
       });
     });
   });
+
+  function initCompare() {
+    document.querySelectorAll("[data-cmp]").forEach(function (root) {
+      if (root.dataset.bound === "1") return;
+      root.dataset.bound = "1";
+      var range = root.querySelector(".cmp__range");
+      var clip = root.querySelector(".cmp__clip");
+      if (!range || !clip) return;
+      function set(v) {
+        root.style.setProperty("--pos", v + "%");
+      }
+      range.addEventListener("input", function () { set(range.value); });
+      range.addEventListener("change", function () { set(range.value); });
+      set(range.value);
+    });
+  }
+  initCompare();
 })();

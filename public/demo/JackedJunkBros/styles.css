@@ -446,3 +446,132 @@ ul { list-style: none; }
   .nav__right { margin-left: auto; }
   .hero { min-height: auto; padding-bottom: 2.25rem; }
 }
+
+/* Before / after comparison sliders */
+.gallery--cmp {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 0.9rem;
+  align-items: start;
+}
+.gallery__item--cmp {
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.gallery__item--cmp figcaption {
+  position: static;
+  left: auto; right: auto; bottom: auto;
+  padding: 0.55rem 0.15rem 0;
+  background: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.cmp {
+  position: relative;
+  container-type: inline-size;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  touch-action: pan-y;
+}
+.cmp--wide { aspect-ratio: 2 / 1; }
+.cmp--square { aspect-ratio: 1 / 1; }
+.cmp--tall { aspect-ratio: 3 / 4; }
+.cmp--photo { aspect-ratio: 3 / 2; }
+.cmp--frame { aspect-ratio: 4 / 3; }
+.cmp__base,
+.cmp__clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+}
+.cmp--wide .cmp__base,
+.cmp--wide .cmp__clip img,
+.cmp--photo .cmp__base,
+.cmp--frame .cmp__base,
+.cmp--frame .cmp__clip img,
+.cmp--photo .cmp__clip img {
+  object-position: center;
+}
+.cmp__base {
+  position: absolute;
+  inset: 0;
+}
+.cmp__clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--pos, 50%);
+  overflow: hidden;
+  border-right: 3px solid #fff;
+  pointer-events: none;
+}
+.cmp__clip img {
+  width: 100cqi;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+.cmp__tag {
+  position: absolute;
+  top: 0.65rem;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(10, 10, 11, 0.88);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 8px;
+}
+.cmp__tag--before { left: 0.65rem; }
+.cmp__tag--after {
+  right: 0.65rem;
+  background: var(--gold);
+  color: #111;
+}
+.cmp__handle {
+  position: absolute;
+  top: 50%;
+  left: var(--pos, 50%);
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+}
+.cmp__handle svg { width: 22px; height: 22px; }
+.cmp__range {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.cmp__range:focus-visible + .cmp__handle,
+.cmp:focus-within .cmp__handle {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .gallery--cmp { grid-template-columns: 1fr; }
+}
