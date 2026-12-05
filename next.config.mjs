@@ -34,6 +34,18 @@ const nextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
+        source: '/chat',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/chat/',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/chat/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         source: '/drive-sites.json',
         headers: [
           { key: 'Access-Control-Allow-Origin', value: '*' },
@@ -175,6 +187,14 @@ const nextConfig = {
         {
           source: '/card/',
           destination: '/card.html',
+        },
+        {
+          source: '/chat',
+          destination: '/chat/index.html',
+        },
+        {
+          source: '/chat/',
+          destination: '/chat/index.html',
         },
         {
           source: '/demo/',
